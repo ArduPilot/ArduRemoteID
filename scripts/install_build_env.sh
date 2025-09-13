@@ -12,7 +12,7 @@ python3 -m pip install pyserial
 python3 -m pip install pexpect
 
 # Install pymonocypher with version compatible for Python 3.8
-python3 -m pip install pymonocypher==3.1.3.1
+python3 -m pip install pymonocypher==3.1.3.2
 
 # Handle Arduino CLI installation based on OS
 if [ "$OS" = "Darwin" ]; then
