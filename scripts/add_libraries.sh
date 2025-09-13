@@ -1,7 +1,12 @@
 #!/bin/bash
 # setup libraries links in $HOME/Arduino
 
-DEST=~/Arduino/libraries/
+UNAME_S=$(uname -s)
+if [ "$UNAME_S" = "Darwin" ]; then
+    DEST=~/Library/Arduino15/libraries/
+else
+    DEST=~/Arduino/libraries/
+fi
 
 mkdir -p "$DEST"
 ln -sf $PWD/modules/uav_electronic_ids/utm "$DEST"
