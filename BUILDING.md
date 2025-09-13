@@ -1,9 +1,17 @@
-# Building from Sources under linux
+# Building from Sources under Linux
 
 ### Step1: get prerequisites
 
  - sudo apt install arduino
  - pip install pymavlink
+
+# Building from Sources under macOS
+
+### Step1: get prerequisites
+
+ - Install Homebrew if not already installed: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+ - Install arduino-cli: `brew install arduino-cli`
+ - pip install pymavlink 
 
 ### Step2: get code
 
@@ -16,7 +24,11 @@
  - ./scripts/regen_headers.sh
  - ./scripts/add_libraries.sh
 
-## Building with make and arduino-cli
+## Building with make and arduino-cli (Linux and macOS)
+
+The Makefile automatically detects your operating system:
+- On macOS: Uses Homebrew-installed arduino-cli and ~/Library/Arduino15 for Arduino home
+- On Linux: Uses ../bin/arduino-cli and ~/.arduino15 for Arduino home
 
 ### Step1: Use make to install ESP32 support
 
@@ -25,13 +37,21 @@
 
 ### Step2: Use make to build
 
+Build all targets:
  - cd RemoteIDModule
  - make
 
+Or build specific targets (available targets: esp32s3dev, esp32c3dev, bluemark-db200, bluemark-db110, jw-tbd, mro-rid, jwrid-esp32s3, bluemark-db202, bluemark-db210, bluemark-db203, holybro-RemoteID, CUAV-RID):
+ - make esp32s3dev
+
 ### Step3: Use make to upload
 
+Upload default (ESP32S3_DEV):
  - cd RemoteIDModule
  - make upload
+
+Or upload specific build:
+ - make upload-ESP32S3_DEV
 
 If the board does not flash, hold-down the BOOT pushbutton on the PCB while pressing the RESET pushbutton briefly [to force it into bootloader mode] and retry.
 The ESP32-S3 is now running and emitting test/demo remote-id bluetooth
